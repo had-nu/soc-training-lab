@@ -1,0 +1,11 @@
+{
+  "SigninLogs": 140,
+  "SecurityEvent": 115,
+  "EmailEvents": 52,
+  "UrlClickEvents": 2,
+  "DeviceProcessEvents": 85,
+  "DeviceNetworkEvents": 83,
+  "LabAlerts": 6,
+  "AssetInventory": 8,
+  "LabChangeLog": 2
+}

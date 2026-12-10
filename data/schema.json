@@ -1,0 +1,80 @@
+{
+  "SigninLogs": {
+    "TimeGenerated": "datetime",
+    "UserPrincipalName": "string",
+    "IPAddress": "string",
+    "ResultType": "string",
+    "AppDisplayName": "string",
+    "Location": "string",
+    "ConditionalAccessStatus": "string",
+    "CorrelationId": "string"
+  },
+  "SecurityEvent": {
+    "TimeGenerated": "datetime",
+    "Computer": "string",
+    "EventID": "int",
+    "Account": "string",
+    "IpAddress": "string",
+    "Activity": "string",
+    "LogonType": "int"
+  },
+  "EmailEvents": {
+    "Timestamp": "datetime",
+    "NetworkMessageId": "string",
+    "SenderFromAddress": "string",
+    "RecipientEmailAddress": "string",
+    "Subject": "string",
+    "DeliveryAction": "string",
+    "DeliveryLocation": "string",
+    "ThreatTypes": "string"
+  },
+  "UrlClickEvents": {
+    "Timestamp": "datetime",
+    "NetworkMessageId": "string",
+    "AccountUpn": "string",
+    "Url": "string",
+    "ActionType": "string",
+    "IsClickedThrough": "bool",
+    "IPAddress": "string"
+  },
+  "DeviceProcessEvents": {
+    "Timestamp": "datetime",
+    "DeviceName": "string",
+    "AccountName": "string",
+    "FileName": "string",
+    "ProcessCommandLine": "string",
+    "InitiatingProcessFileName": "string",
+    "SHA256": "string"
+  },
+  "DeviceNetworkEvents": {
+    "Timestamp": "datetime",
+    "DeviceName": "string",
+    "RemoteIP": "string",
+    "RemotePort": "int",
+    "RemoteUrl": "string",
+    "ActionType": "string",
+    "InitiatingProcessFileName": "string"
+  },
+  "LabAlerts": {
+    "TimeGenerated": "datetime",
+    "AlertId": "string",
+    "Title": "string",
+    "Severity": "string",
+    "Entity": "string",
+    "Source": "string"
+  },
+  "AssetInventory": {
+    "DeviceName": "string",
+    "Owner": "string",
+    "Criticality": "string",
+    "Role": "string",
+    "IsolationPolicy": "string"
+  },
+  "LabChangeLog": {
+    "TimeGenerated": "datetime",
+    "DeviceName": "string",
+    "ChangeId": "string",
+    "Description": "string",
+    "Approved": "bool"
+  }
+}

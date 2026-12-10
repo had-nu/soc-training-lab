@@ -1,0 +1,8 @@
+WS-ALICE,MarketLab IT,Medium,Workstation,Per approved playbook
+WS-BRUNO,MarketLab IT,Medium,Workstation,Per approved playbook
+WS-CARLA,MarketLab IT,Medium,Workstation,Per approved playbook
+WS-DAVID,MarketLab IT,Medium,Workstation,Per approved playbook
+TRADING-01,MarketLab IT,Critical,Trading gateway,Approval required; coordinate with NOC
+WS-ITOPS,MarketLab IT,High,IT maintenance,Per approved playbook
+DC-01,MarketLab IT,Critical,Domain controller,Approval required; coordinate with NOC
+FILE-01,MarketLab IT,High,File server,Per approved playbook

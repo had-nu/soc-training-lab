@@ -1,0 +1,3 @@
+Timestamp,NetworkMessageId,AccountUpn,Url,ActionType,IsClickedThrough,IPAddress
+2026-12-10T10:06:00Z,phish-alice,alice@marketlab.example,https://invoice-check.example/review,ClickAllowed,True,192.0.2.11
+2026-12-10T10:08:00Z,phish-bruno,bruno@marketlab.example,https://invoice-check.example/review,ClickBlocked,False,192.0.2.12

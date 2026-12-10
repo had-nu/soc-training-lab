@@ -1,0 +1,116 @@
+TimeGenerated,Computer,EventID,Account,IpAddress,Activity,LogonType
+2026-12-10T08:00:00Z,DC-01,4624,LAB\goncalo,192.0.2.18,Successful logon,3
+2026-12-10T08:01:00Z,DC-01,4624,LAB\alice,192.0.2.15,Successful logon,3
+2026-12-10T08:04:00Z,DC-01,4624,LAB\bruno,192.0.2.17,Successful logon,3
+2026-12-10T08:12:00Z,DC-01,4624,LAB\carla,192.0.2.10,Successful logon,3
+2026-12-10T08:14:00Z,DC-01,4625,LAB\fatima,192.0.2.11,Failed logon,3
+2026-12-10T08:19:00Z,DC-01,4624,LAB\eva,192.0.2.11,Successful logon,3
+2026-12-10T08:37:00Z,DC-01,4624,LAB\bruno,192.0.2.18,Successful logon,3
+2026-12-10T08:38:00Z,DC-01,4624,LAB\bruno,192.0.2.24,Successful logon,3
+2026-12-10T08:47:00Z,DC-01,4624,LAB\alice,192.0.2.20,Successful logon,3
+2026-12-10T08:47:00Z,DC-01,4624,LAB\fatima,192.0.2.23,Successful logon,3
+2026-12-10T08:59:00Z,DC-01,4624,LAB\eva,192.0.2.24,Successful logon,3
+2026-12-10T09:07:00Z,DC-01,4624,LAB\goncalo,192.0.2.20,Successful logon,3
+2026-12-10T09:15:00Z,DC-01,4624,LAB\david,192.0.2.20,Successful logon,3
+2026-12-10T09:31:00Z,DC-01,4624,LAB\alice,192.0.2.21,Successful logon,3
+2026-12-10T09:31:00Z,DC-01,4624,LAB\eva,192.0.2.19,Successful logon,3
+2026-12-10T09:42:00Z,DC-01,4624,LAB\david,192.0.2.23,Successful logon,3
+2026-12-10T09:54:00Z,DC-01,4624,LAB\david,192.0.2.10,Successful logon,3
+2026-12-10T10:02:00Z,DC-01,4624,LAB\fatima,192.0.2.14,Successful logon,3
+2026-12-10T10:10:00Z,DC-01,4624,LAB\david,192.0.2.10,Successful logon,3
+2026-12-10T10:16:00Z,DC-01,4624,LAB\david,192.0.2.12,Successful logon,3
+2026-12-10T10:19:00Z,DC-01,4625,LAB\carla,192.0.2.14,Failed logon,3
+2026-12-10T10:25:00Z,DC-01,4624,LAB\fatima,192.0.2.12,Successful logon,3
+2026-12-10T10:35:00Z,DC-01,4624,LAB\alice,192.0.2.14,Successful logon,3
+2026-12-10T10:37:00Z,DC-01,4624,LAB\alice,192.0.2.15,Successful logon,3
+2026-12-10T10:47:00Z,DC-01,4624,LAB\goncalo,192.0.2.16,Successful logon,3
+2026-12-10T10:56:00Z,DC-01,4624,LAB\goncalo,192.0.2.21,Successful logon,3
+2026-12-10T10:59:00Z,DC-01,4624,LAB\helena,192.0.2.14,Successful logon,3
+2026-12-10T10:59:00Z,DC-01,4624,LAB\eva,192.0.2.20,Successful logon,3
+2026-12-10T11:01:00Z,DC-01,4625,LAB\bruno,192.0.2.22,Failed logon,3
+2026-12-10T11:06:00Z,DC-01,4624,LAB\david,192.0.2.16,Successful logon,3
+2026-12-10T11:15:00Z,DC-01,4625,LAB\bruno,192.0.2.23,Failed logon,3
+2026-12-10T11:17:00Z,DC-01,4624,LAB\bruno,192.0.2.24,Successful logon,3
+2026-12-10T11:24:00Z,DC-01,4624,LAB\david,192.0.2.15,Successful logon,3
+2026-12-10T11:27:00Z,DC-01,4625,LAB\eva,192.0.2.18,Failed logon,3
+2026-12-10T11:35:00Z,DC-01,4624,LAB\david,192.0.2.20,Successful logon,3
+2026-12-10T11:40:00Z,DC-01,4624,LAB\carla,192.0.2.12,Successful logon,3
+2026-12-10T11:40:00Z,DC-01,4624,LAB\david,192.0.2.22,Successful logon,3
+2026-12-10T11:43:00Z,DC-01,4624,LAB\fatima,192.0.2.19,Successful logon,3
+2026-12-10T11:53:00Z,DC-01,4624,LAB\bruno,192.0.2.16,Successful logon,3
+2026-12-10T11:54:00Z,DC-01,4624,LAB\eva,192.0.2.15,Successful logon,3
+2026-12-10T11:58:00Z,DC-01,4624,LAB\fatima,192.0.2.17,Successful logon,3
+2026-12-10T12:03:00Z,DC-01,4624,LAB\david,192.0.2.19,Successful logon,3
+2026-12-10T12:13:00Z,DC-01,4624,LAB\goncalo,192.0.2.16,Successful logon,3
+2026-12-10T12:18:00Z,DC-01,4624,LAB\eva,192.0.2.17,Successful logon,3
+2026-12-10T12:19:00Z,DC-01,4624,LAB\david,192.0.2.14,Successful logon,3
+2026-12-10T12:19:00Z,DC-01,4624,LAB\eva,192.0.2.14,Successful logon,3
+2026-12-10T12:23:00Z,DC-01,4624,LAB\eva,192.0.2.20,Successful logon,3
+2026-12-10T12:39:00Z,DC-01,4624,LAB\carla,192.0.2.10,Successful logon,3
+2026-12-10T12:43:00Z,DC-01,4624,LAB\eva,192.0.2.12,Successful logon,3
+2026-12-10T12:47:00Z,DC-01,4624,LAB\goncalo,192.0.2.10,Successful logon,3
+2026-12-10T12:58:00Z,DC-01,4624,LAB\fatima,192.0.2.18,Successful logon,3
+2026-12-10T13:00:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:01:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:02:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:03:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:04:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:05:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:06:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:07:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:08:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:09:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:10:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:11:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:12:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:13:00Z,DC-01,4624,LAB\eva,192.0.2.22,Successful logon,3
+2026-12-10T13:13:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:14:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:15:00Z,DC-01,4624,LAB\carla,192.0.2.19,Successful logon,3
+2026-12-10T13:15:00Z,DC-01,4771,LAB\svc_report,203.0.113.88,Kerberos pre-authentication failed,0
+2026-12-10T13:17:00Z,DC-01,4624,LAB\goncalo,192.0.2.21,Successful logon,3
+2026-12-10T13:18:00Z,DC-01,4768,LAB\svc_report,203.0.113.88,Kerberos TGT requested,0
+2026-12-10T13:19:00Z,DC-01,4624,LAB\fatima,192.0.2.15,Successful logon,3
+2026-12-10T13:19:00Z,DC-01,4769,LAB\svc_report,203.0.113.88,Kerberos service ticket requested,0
+2026-12-10T13:20:00Z,DC-01,4769,LAB\svc_report,203.0.113.88,Kerberos service ticket requested,0
+2026-12-10T13:21:00Z,DC-01,4769,LAB\svc_report,203.0.113.88,Kerberos service ticket requested,0
+2026-12-10T13:22:00Z,DC-01,4769,LAB\svc_report,203.0.113.88,Kerberos service ticket requested,0
+2026-12-10T13:23:00Z,DC-01,4769,LAB\svc_report,203.0.113.88,Kerberos service ticket requested,0
+2026-12-10T13:24:00Z,DC-01,4769,LAB\svc_report,203.0.113.88,Kerberos service ticket requested,0
+2026-12-10T13:25:00Z,DC-01,4769,LAB\svc_report,203.0.113.88,Kerberos service ticket requested,0
+2026-12-10T13:26:00Z,DC-01,4624,LAB\carla,192.0.2.14,Successful logon,3
+2026-12-10T13:27:00Z,FILE-01,4624,LAB\svc_report,203.0.113.88,Successful network logon,3
+2026-12-10T13:37:00Z,DC-01,4624,LAB\carla,192.0.2.11,Successful logon,3
+2026-12-10T13:40:00Z,DC-01,4625,LAB\bruno,192.0.2.24,Failed logon,3
+2026-12-10T13:41:00Z,DC-01,4624,LAB\alice,192.0.2.23,Successful logon,3
+2026-12-10T13:42:00Z,DC-01,4624,LAB\david,192.0.2.21,Successful logon,3
+2026-12-10T13:44:00Z,DC-01,4625,LAB\david,192.0.2.14,Failed logon,3
+2026-12-10T13:45:00Z,DC-01,4624,LAB\helena,192.0.2.13,Successful logon,3
+2026-12-10T13:46:00Z,DC-01,4624,LAB\goncalo,192.0.2.21,Successful logon,3
+2026-12-10T13:47:00Z,DC-01,4624,LAB\goncalo,192.0.2.23,Successful logon,3
+2026-12-10T13:49:00Z,DC-01,4624,LAB\david,192.0.2.13,Successful logon,3
+2026-12-10T13:51:00Z,DC-01,4624,LAB\david,192.0.2.20,Successful logon,3
+2026-12-10T14:07:00Z,DC-01,4624,LAB\david,192.0.2.15,Successful logon,3
+2026-12-10T14:07:00Z,DC-01,4624,LAB\david,192.0.2.21,Successful logon,3
+2026-12-10T14:08:00Z,DC-01,4624,LAB\bruno,192.0.2.24,Successful logon,3
+2026-12-10T14:19:00Z,DC-01,4625,LAB\carla,192.0.2.17,Failed logon,3
+2026-12-10T14:20:00Z,DC-01,4624,LAB\bruno,192.0.2.18,Successful logon,3
+2026-12-10T14:40:00Z,DC-01,4624,LAB\fatima,192.0.2.24,Successful logon,3
+2026-12-10T14:46:00Z,DC-01,4624,LAB\helena,192.0.2.24,Successful logon,3
+2026-12-10T14:50:00Z,DC-01,4624,LAB\goncalo,192.0.2.20,Successful logon,3
+2026-12-10T14:52:00Z,DC-01,4624,LAB\david,192.0.2.13,Successful logon,3
+2026-12-10T15:04:00Z,DC-01,4624,LAB\goncalo,192.0.2.14,Successful logon,3
+2026-12-10T15:06:00Z,DC-01,4624,LAB\helena,192.0.2.18,Successful logon,3
+2026-12-10T15:19:00Z,DC-01,4624,LAB\alice,192.0.2.17,Successful logon,3
+2026-12-10T15:22:00Z,DC-01,4624,LAB\david,192.0.2.12,Successful logon,3
+2026-12-10T15:22:00Z,DC-01,4624,LAB\eva,192.0.2.11,Successful logon,3
+2026-12-10T15:29:00Z,DC-01,4624,LAB\bruno,192.0.2.12,Successful logon,3
+2026-12-10T15:30:00Z,DC-01,4625,LAB\bruno,192.0.2.13,Failed logon,3
+2026-12-10T15:31:00Z,DC-01,4624,LAB\carla,192.0.2.16,Successful logon,3
+2026-12-10T15:37:00Z,DC-01,4624,LAB\alice,192.0.2.22,Successful logon,3
+2026-12-10T15:40:00Z,DC-01,4624,LAB\alice,192.0.2.15,Successful logon,3
+2026-12-10T15:43:00Z,DC-01,4624,LAB\eva,192.0.2.24,Successful logon,3
+2026-12-10T15:53:00Z,DC-01,4624,LAB\carla,192.0.2.24,Successful logon,3
+2026-12-10T15:57:00Z,DC-01,4624,LAB\carla,192.0.2.15,Successful logon,3
+2026-12-10T15:57:00Z,DC-01,4624,LAB\eva,192.0.2.20,Successful logon,3
+2026-12-10T15:58:00Z,DC-01,4625,LAB\fatima,192.0.2.14,Failed logon,3

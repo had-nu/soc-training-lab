@@ -1,0 +1,10 @@
+services:
+  kusto:
+    image: mcr.microsoft.com/azuredataexplorer/kustainer-linux:stable
+    environment:
+      ACCEPT_EULA: "${ACCEPT_EULA:?Read the emulator licence terms then set ACCEPT_EULA=Y}"
+    mem_limit: 4g
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./data:/labdata:ro

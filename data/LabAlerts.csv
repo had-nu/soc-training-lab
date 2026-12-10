@@ -1,0 +1,7 @@
+TimeGenerated,AlertId,Title,Severity,Entity,Source
+2026-12-10T09:18:00Z,INC-001,Multiple failed cloud sign-ins,Medium,203.0.113.77,Sentinel-like
+2026-12-10T10:05:00Z,INC-002,Phishing campaign reported,High,support@invoice-check.example,Defender-like
+2026-12-10T11:04:00Z,INC-003,Suspicious Office child process,High,WS-BRUNO,Defender-like
+2026-12-10T12:04:00Z,INC-004,Unexpected outbound connection on critical host,High,TRADING-01,Sentinel-like
+2026-12-10T13:29:00Z,INC-005,Unusual service-account authentication,High,LAB\svc_report,Sentinel-like
+2026-12-10T14:02:00Z,INC-006,PowerShell execution detected,Medium,WS-ITOPS,Defender-like

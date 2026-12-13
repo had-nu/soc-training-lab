@@ -191,7 +191,7 @@ class Dataset(unittest.TestCase):
                 self.assertEqual(struct.unpack(">II", data[16:24]), size)
                 self.assertLess(len(data), 200_000)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn('src="static/icon.png"', readme)
+        self.assertIn('src="static/logo.png"', readme)
         self.assertIn("KustoLab", readme)
 
     def test_html_script_is_valid_javascript(self):

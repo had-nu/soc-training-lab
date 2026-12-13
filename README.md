@@ -8,21 +8,24 @@ Open `static/index.html` in your browser. The six cases, evidence browser and ca
 
 All records occur in a fixed simulated shift on **2026-12-10, 08:00–16:00 UTC**. The first alert appears at 09:18 UTC. Use explicit dates, rather than `ago()` or portal time-picker defaults. Examples and expected counts assume this exact dataset.
 
+Python 3.10 or later is required only for the optional Kusto client, local web console, data generation and tests.
+
 ## Real KQL locally (optional)
 
-Requires Linux x86-64 supporting SSE4.2/AVX2, Docker with Compose, 4 GB available RAM, sufficient free disk space and internet for the first image download (several GB). See [Kusto installation and licence guidance](https://learn.microsoft.com/en-us/azure/data-explorer/kusto-emulator-install). The container image is proprietary, separately licensed, not bundled and not required for offline practice. Read and accept the Microsoft terms yourself before setting ACCEPT_EULA=Y. The emulator has no authentication; both services bind only to localhost. Do not deploy in production or expose ports.
+Requires Linux x86-64 supporting SSE4.2/AVX2, Docker with Compose, 4 GB available RAM, sufficient free disk space and internet for the first image download (several GB). See [Kusto installation and licence guidance](https://learn.microsoft.com/en-us/azure/data-explorer/kusto-emulator-install). The container image is proprietary, separately licensed, not bundled and not required for offline practice. Read and accept the Microsoft terms yourself before setting `ACCEPT_EULA=Y`. The emulator has no authentication; both services bind only to localhost. Do not deploy in production or expose ports.
 
 From the extracted folder:
 
 ```bash
-# Only after reading and accepting the the emulator licence terms:
-ACCEPT_EULA=Y docker compose up -d
+# Only after reading and accepting the emulator licence terms:
+export ACCEPT_EULA=Y
+docker compose up -d
 python3 kql.py seed
 python3 kql.py check
 python3 lab.py
 ```
 
-Open http://127.0.0.1:8877. Run any tabular KQL query against the real Kusto query engine. Start with `SigninLogs | count` (expected 140). Query results are capped at 500 displayed rows; the count shows returned rows. The seed validates per-table counts, avoids duplicate ingestion, and refuses inconsistent existing tables. The seed contains no production data or secrets. If port 8080 or 8877 is occupied, stop the conflicting local service or change the corresponding lab configuration deliberately.
+Open http://127.0.0.1:8877. Run any tabular KQL query against the real Kusto query engine. Start with `SigninLogs | count` (expected 140). Query results are capped at 500 displayed rows; the count shows returned rows. The seed validates per-table counts, avoids duplicate ingestion, and refuses inconsistent existing tables. It also verifies that the boolean columns contain real booleans rather than nulls or strings. The seed contains no production data or secrets. If port 8080 or 8877 is occupied, see [Configuration](#configuration).
 
 You can also run queries from the terminal:
 
@@ -31,8 +34,47 @@ printf 'SigninLogs | count\n' | python3 kql.py query
 python3 kql.py query my-query.kql
 ```
 
-To stop, Ctrl+C in the web server, then `ACCEPT_EULA=Y docker compose stop`.
+To stop, Ctrl+C in the web server, then (the licence variable is still required by Compose):
+
+```bash
+ACCEPT_EULA=Y docker compose stop
+```
+
 This stops the container without requesting deletion. The data are reproducible; if you deliberately remove the lab container, the emulator-held database may be lost and can be recreated by seeding. Download your case notes separately before leaving the browser. Do not run management commands against real infrastructure.
+
+## Configuration
+
+The defaults work for the documented setup. Change them through the environment or the matching command-line flag; do not edit Python constants.
+
+| Setting | Flag | Default | Used by |
+| --- | --- | --- | --- |
+| `LAB_PORT` | `--port` | `8877` | `lab.py` web console |
+| `KUSTO_URL` | `--base` | `http://127.0.0.1:8080` | `kql.py` client |
+| `KUSTO_DB` | `--db` | `SocLab` | `kql.py` client and seed |
+| `KUSTO_TIMEOUT` | `--timeout` | `60` seconds | `kql.py` HTTP requests |
+| `KUSTO_READY_TIMEOUT` | `--ready-timeout` | `120` seconds | `kql.py` seed/check startup wait |
+| `ACCEPT_EULA` | — | unset | Docker Compose licence gate |
+
+Examples:
+
+```bash
+LAB_PORT=9000 python3 lab.py
+python3 kql.py seed --base http://127.0.0.1:8080 --db SocLab
+KUSTO_READY_TIMEOUT=300 python3 kql.py check
+```
+
+The optional web console only accepts `Host` and `Origin` headers for the loopback address and port it is bound to. If you change `LAB_PORT`, use the new port in the browser URL. The Kusto container port remains fixed in `compose.yaml`; change that mapping deliberately if 8080 is occupied.
+
+## Data and offline HTML
+
+`data/*.csv`, `data/schema.json`, `data/counts.json` and the embedded data/case blocks in `static/index.html` are generated from `generate.py` and `cases.json`. Do not edit those blocks by hand.
+
+```bash
+python3 generate.py          # rewrite the CSV files and static/index.html
+python3 generate.py --check  # fail if any generated file is stale (CI)
+```
+
+The `.csv` files are the human-readable copies. The headerless `.ingest.csv` copies use lowercase `true`/`false`, the spelling Kusto's CSV ingestion expects, rather than Python-style `True`/`False`. The offline browser loads the data embedded in the HTML, so it keeps working without `data/` or Python. The test suite checks that the HTML, CSV and `cases.json` content agree.
 
 ## What to practise
 
@@ -57,8 +99,28 @@ This lab approximates selected vendor-style schema fields for learning; it is no
 
 ## Validation
 
-The dataset and offline web console are independent of cloud services. The included Python tests verify fixture counts, case relationships, and the local HTTP console including a mocked Kusto response. The actual container was not executed in the authoring environment (Docker not installed); use the seed/check commands to verify it on your machine. The included solution queries were reviewed against the synthetic schema and expected results, not executed on a real Kusto server here.
+The dataset and offline web console are independent of cloud services. The included tests cover fixture counts, schema and ingest parity, the simulated shift window, reserved network indicators, case-to-alert consistency, generated HTML parity, malformed HTTP payloads, the 500-row display cap, origin/host checks, and the Kusto client/seed logic against a local fake emulator.
 
 ```bash
 python3 -m unittest -v test_lab.py
+python3 generate.py --check
+ruff check .
 ```
+
+The proprietary Kusto container was executed locally against the committed dataset before this release: `kql.py seed` ingested all nine tables, `kql.py check` verified every count and boolean column, `SigninLogs | count` returned 140, and the failed-sign-in query returned 18 failures across six accounts. The fake-emulator tests remain the automated regression suite; they exercise request construction, readiness, database creation, ingestion and validation without the proprietary image, but they do not replace a real-engine run. Re-run `python3 kql.py seed`, `python3 kql.py check` and the example queries on any new Docker host.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| `Cannot listen on 127.0.0.1:8877` | Stop the conflicting service or use `--port` / `LAB_PORT`. |
+| `Cannot connect to the Docker daemon` | Start Docker (`sudo systemctl start docker`) and confirm with `docker info`. |
+| `Emulator did not become ready within ...` | `docker compose ps`, `docker compose logs kusto`, available RAM, and `ACCEPT_EULA=Y`. |
+| Browser reports `Kusto unreachable` or HTTP 503 | The container is down or still starting; run `kql.py check` after it is ready. |
+| `count mismatch` during seed/check | Do not keep ingesting into a partial table. Inspect the container, recreate the lab database, then seed again. |
+| Browser shows old evidence | Run `python3 generate.py --check`, then `python3 generate.py`, and reload. |
+| `Open through python3 lab.py to use Kusto` | The page was opened as a `file://` URL; the offline browser works, but KQL needs the local console. |
+
+## Licence
+
+This project is licensed under the GNU Affero General Public License v3.0. See `LICENSE`.

@@ -1,6 +1,6 @@
 services:
   kusto:
-    image: mcr.microsoft.com/azuredataexplorer/kustainer-linux:stable
+    image: mcr.microsoft.com/azuredataexplorer/kustainer-linux@sha256:9a29abeb7f9c653724d1897dfcbbe7e4a4dbfc1faa1b821e481cefa65c9c53a3
     environment:
       ACCEPT_EULA: "${ACCEPT_EULA:?Read the emulator licence terms then set ACCEPT_EULA=Y}"
     mem_limit: 4g

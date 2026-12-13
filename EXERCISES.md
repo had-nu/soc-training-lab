@@ -4,7 +4,7 @@
 Do not use the solution file until after making an attempt. Do not look up the synthetic IPs/domains in third-party tools. In a real incident, document how you would validate reputation and context. Frozen time: 2026-12-10 UTC, 08:00–16:00. No live telemetry. No actual containment actions.
 
 ## Stage 1 — KQL fundamentals (45–90 min)
-1. Count all rows in SigninLogs. Compare with the ingestion manifest.
+1. Count all rows in SigninLogs. Compare with the ingestion manifest in `data/counts.json`.
 2. Return five sign-in entries with only TimeGenerated, UserPrincipalName and ResultType.
 3. Filter failed authentications in the 09:00–09:20 UTC window.
 4. Sort failed authentications chronologically and return the first ten.

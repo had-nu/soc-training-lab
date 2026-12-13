@@ -54,7 +54,7 @@ class EmulatorUnavailable(RuntimeError):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "MarketLab/1.0"
+    server_version = "KustoLab/1.0"
     sys_version = ""
     protocol_version = "HTTP/1.1"
 
@@ -222,7 +222,7 @@ def valid_port(value: str) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     global PORT
-    parser = argparse.ArgumentParser(description="MarketLab loopback web console")
+    parser = argparse.ArgumentParser(description="KustoLab loopback web console")
     parser.add_argument(
         "--port",
         type=valid_port,
@@ -240,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 1
-    print(f"MarketLab console: http://{HOST}:{PORT}/")
+    print(f"KustoLab console: http://{HOST}:{PORT}/")
     print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()

@@ -1,4 +1,5 @@
-<h1 align="center"><img src="static/logo.png" alt="MarketLab — SOC training environment" width="520"></h1>
+<h1 align="center"><img src="static/icon.png" alt="" width="72"><br>KustoLab</h1>
+<p align="center">Security Operations Training</p>
 
 Local-first training environment for security operations, log analysis, incident triage and defensive investigation. All data and scenarios are fictional. All names, logs, network indicators and incident narratives are synthetic. The offline evidence browser, case records and data generation require no proprietary software or cloud service. The optional Kusto integration uses a separately licensed engine only when practising actual KQL. Do not execute recorded command-line text or visit the fictional URLs.
 

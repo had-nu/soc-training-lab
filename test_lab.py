@@ -191,7 +191,8 @@ class Dataset(unittest.TestCase):
                 self.assertEqual(struct.unpack(">II", data[16:24]), size)
                 self.assertLess(len(data), 200_000)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn('src="static/logo.png"', readme)
+        self.assertIn('src="static/icon.png"', readme)
+        self.assertIn("KustoLab", readme)
 
     def test_html_script_is_valid_javascript(self):
         html = HTML.read_text(encoding="utf-8")
@@ -437,7 +438,7 @@ class Web(unittest.TestCase):
     def test_console_and_security_headers(self):
         status, headers, body = self.request()
         self.assertEqual(status, 200)
-        self.assertIn(b"MarketLab", body)
+        self.assertIn(b"KustoLab", body)
         self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
         self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
         self.assertEqual(headers["Referrer-Policy"], "no-referrer")

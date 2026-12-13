@@ -1,4 +1,4 @@
-# MarketLab — training workbook
+# KustoLab — training workbook
 
 ## Ground rules
 Do not use the solution file until after making an attempt. Do not look up the synthetic IPs/domains in third-party tools. In a real incident, document how you would validate reputation and context. Frozen time: 2026-12-10 UTC, 08:00–16:00. No live telemetry. No actual containment actions.

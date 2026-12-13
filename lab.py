@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 HTML = ROOT / "static/index.html"
+ICON = ROOT / "static/icon.png"
 HOST = "127.0.0.1"
 DEFAULT_PORT = 8877
 MAX_BODY = 16_000
@@ -112,6 +113,17 @@ class Handler(BaseHTTPRequestHandler):
                     500,
                 )
             return self.send(body, "text/html; charset=utf-8")
+        if self.path == "/icon.png":
+            try:
+                body = ICON.read_bytes()
+            except OSError as exc:
+                self.log_error("cannot read %s: %s", ICON, exc)
+                return self.send(
+                    b"Brand icon is missing; restore static/icon.png.\n",
+                    "text/plain; charset=utf-8",
+                    500,
+                )
+            return self.send(body, "image/png")
         if self.path == "/favicon.ico":
             self.send_response(204)
             self.send_header("Cache-Control", "public, max-age=86400")

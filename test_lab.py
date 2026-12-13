@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import socket
+import struct
 import subprocess
 import sys
 import tempfile
@@ -168,10 +169,29 @@ class Dataset(unittest.TestCase):
 
     def test_html_structure(self):
         html = HTML.read_text(encoding="utf-8")
-        for fragment in ("<head>", "</head>", "<body>", "</body>", "<noscript>", 'rel="icon"'):
+        for fragment in (
+            "<head>",
+            "</head>",
+            "<body>",
+            "</body>",
+            "<noscript>",
+            'rel="icon"',
+            'href="icon.png"',
+            'class="brand-icon"',
+        ):
             self.assertIn(fragment, html)
         self.assertEqual(html.count(generate.DATA_START), 1)
         self.assertEqual(html.count(generate.CASES_START), 1)
+
+    def test_brand_assets(self):
+        for name, size in (("static/icon.png", (256, 256)), ("static/logo.png", (928, 320))):
+            with self.subTest(asset=name):
+                data = (ROOT / name).read_bytes()
+                self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(struct.unpack(">II", data[16:24]), size)
+                self.assertLess(len(data), 200_000)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn('src="static/logo.png"', readme)
 
     def test_html_script_is_valid_javascript(self):
         html = HTML.read_text(encoding="utf-8")
@@ -425,6 +445,10 @@ class Web(unittest.TestCase):
     def test_favicon_and_unknown_paths(self):
         status, _headers, body = self.request(path="/favicon.ico")
         self.assertEqual((status, body), (204, b""))
+        status, headers, body = self.request(path="/icon.png")
+        self.assertEqual(status, 200)
+        self.assertEqual(headers["Content-Type"], "image/png")
+        self.assertTrue(body.startswith(b"\x89PNG\r\n\x1a\n"))
         status, _headers, _body = self.request(path="/missing")
         self.assertEqual(status, 404)
         status, _headers, _body = self.request("POST", "/missing", b"{}", {"Content-Type": "application/json"})

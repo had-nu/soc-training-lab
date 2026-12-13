@@ -1,2 +1,2 @@
-2026-12-10T10:06:00Z,phish-alice,alice@marketlab.example,https://invoice-check.example/review,ClickAllowed,true,192.0.2.11
-2026-12-10T10:08:00Z,phish-bruno,bruno@marketlab.example,https://invoice-check.example/review,ClickBlocked,false,192.0.2.12
+2026-12-10T10:06:00Z,phish-alice,alice@kustolab.example,https://invoice-check.example/review,ClickAllowed,true,192.0.2.11
+2026-12-10T10:08:00Z,phish-bruno,bruno@kustolab.example,https://invoice-check.example/review,ClickBlocked,false,192.0.2.12

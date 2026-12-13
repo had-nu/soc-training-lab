@@ -126,7 +126,7 @@ users = ["alice", "bruno", "carla", "david", "eva", "fatima", "goncalo", "helena
 
 
 def upn(user: str) -> str:
-    return user + "@marketlab.example"
+    return user + "@kustolab.example"
 
 
 def h(number: int) -> str:
@@ -194,7 +194,7 @@ for n in range(80):
         device,
         "192.0.2.50",
         443,
-        "portal.marketlab.example",
+        "portal.kustolab.example",
         "ConnectionSuccess",
         filename,
     )
@@ -399,7 +399,7 @@ add(
     "WS-ITOPS",
     "192.0.2.50",
     443,
-    "portal.marketlab.example",
+    "portal.kustolab.example",
     "ConnectionSuccess",
     "powershell.exe",
 )
@@ -419,7 +419,7 @@ for device, role, criticality in [
     add(
         "AssetInventory",
         device,
-        "MarketLab IT",
+        "KustoLab IT",
         criticality,
         role,
         "Approval required; coordinate with NOC" if criticality == "Critical" else "Per approved playbook",

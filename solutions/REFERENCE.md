@@ -59,7 +59,7 @@ SigninLogs
 
 9.
 ```kql
-SigninLogs | where UserPrincipalName =~ "alice@marketlab.example"
+SigninLogs | where UserPrincipalName =~ "alice@kustolab.example"
 ```
 
 10.
@@ -121,4 +121,4 @@ SecurityEvent
 Possible credential misuse, not proof of Kerberoasting or compromise from ticket requests alone. Investigate failure codes, SPNs, service-account baseline, host/process activity, change records, identity telemetry. Escalate and coordinate service account actions due to dependency risks.
 
 ### INC-006
-14:00 approved inventory PowerShell script on WS-ITOPS; 14:01 expected network destination portal.marketlab.example; CHG-020 at 13:55 records expected hash (matches). Likely benign positive within evidence limits. Validate approval/time window/account, verify script signature and scope, ensure no secondary indicators. Tune narrowly by signed/known hash, constrained expected host/account, reviewed expiry; retain detections for other contexts. Case is not proof all future executions are benign.
+14:00 approved inventory PowerShell script on WS-ITOPS; 14:01 expected network destination portal.kustolab.example; CHG-020 at 13:55 records expected hash (matches). Likely benign positive within evidence limits. Validate approval/time window/account, verify script signature and scope, ensure no secondary indicators. Tune narrowly by signed/known hash, constrained expected host/account, reviewed expiry; retain detections for other contexts. Case is not proof all future executions are benign.
